@@ -10,9 +10,9 @@ function freuroth(::Val{:nlp}; n::Int = default_nvar, type::Type{T} = Float64, k
   n = max(2, n)
   function f(x; n = length(x))
     return 1 // 2 *
-           sum(((5 - x[i + 1]) * x[i + 1]^2 + x[i] - 2 * x[i + 1] - 13)^2 for i = 1:(n - 1)) +
+           sum((5 * x[i + 1]^2 - x[i + 1]^3 + x[i] - 2 * x[i + 1] - 13)^2 for i = 1:(n - 1)) +
            1 // 2 *
-           sum(((1 + x[i + 1]) * x[i + 1]^2 + x[i] - 14 * x[i + 1] - 29)^2 for i = 1:(n - 1))
+           sum((x[i + 1]^2 + x[i + 1]^3 + x[i] - 14 * x[i + 1] - 29)^2 for i = 1:(n - 1))
   end
 
   x0 = zeros(T, n)
@@ -26,8 +26,8 @@ function freuroth(::Val{:nls}; n::Int = default_nvar, type::Type{T} = Float64, k
   n = max(2, n)
   function F!(r, x; n = length(x))
     for i = 1:(n - 1)
-      r[i] = (5 - x[i + 1]) * x[i + 1]^2 + x[i] - 2 * x[i + 1] - 13
-      r[i + n - 1] = (1 + x[i + 1]) * x[i + 1]^2 + x[i] - 14 * x[i + 1] - 29
+      r[i] = 5 * x[i + 1]^2 - x[i + 1]^3 + x[i] - 2 * x[i + 1] - 13
+      r[i + n - 1] = x[i + 1]^2 + x[i + 1]^3 + x[i] - 14 * x[i + 1] - 29
     end
     return r
   end

@@ -3,7 +3,7 @@ export Dus2_1
 function Dus2_1(; n::Int = default_nvar, type::Type{T} = Float64, kwargs...) where {T}
   function f(x)
     n = length(x)
-    return exp(x[1] * (x[1] - 1))
+    return exp((x[1] - 1 // 2)^2 - 1 // 4)
   end
   x0 = T[-1]
   return ADNLPModels.ADNLPModel(f, x0, name = "Dus2_1"; kwargs...)

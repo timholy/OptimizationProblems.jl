@@ -15,11 +15,11 @@ function genbroydentri(
   function f(x; n = length(x))
     x0 = zero(T)
     xn1 = zero(T)
-    s = abs((3 - 2 * x[1]) * x[1] - x0 - x[2] + 1)^p
+    s = abs((9 // 8 - 2 * (x[1] - 3 // 4)^2) - x0 - x[2] + 1)^p
     for i = 2:(n - 1)
-      s += abs((3 - 2 * x[i]) * x[i] - x[i - 1] - x[i + 1] + 1)^p
+      s += abs((9 // 8 - 2 * (x[i] - 3 // 4)^2) - x[i - 1] - x[i + 1] + 1)^p
     end
-    s += abs((3 - 2 * x[n]) * x[n] - x[n - 1] - xn1 + 1)^p
+    s += abs((9 // 8 - 2 * (x[n] - 3 // 4)^2) - x[n - 1] - xn1 + 1)^p
     return s
   end
   x0 = fill(-one(T), n)
@@ -38,11 +38,11 @@ function genbroydentri(
     x0_val = zero(T)
     xn1_val = zero(T)
     @inbounds begin
-      r[1] = abs((3 - 2 * x[1]) * x[1] - x0_val - x[2] + 1)^p
+      r[1] = abs((9 // 8 - 2 * (x[1] - 3 // 4)^2) - x0_val - x[2] + 1)^p
       for i = 2:(n - 1)
-        r[i] = abs((3 - 2 * x[i]) * x[i] - x[i - 1] - x[i + 1] + 1)^p
+        r[i] = abs((9 // 8 - 2 * (x[i] - 3 // 4)^2) - x[i - 1] - x[i + 1] + 1)^p
       end
-      r[n] = abs((3 - 2 * x[n]) * x[n] - x[n - 1] - xn1_val + 1)^p
+      r[n] = abs((9 // 8 - 2 * (x[n] - 3 // 4)^2) - x[n - 1] - xn1_val + 1)^p
     end
     return r
   end

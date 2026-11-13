@@ -25,7 +25,7 @@ function misra1d(::Val{:nlp}; n::Int = default_nvar, type::Type{T} = Float64, kw
   function f(x; y = y)
     m = 14
     return 1 // 2 *
-           sum((y[i, 1] - x[1] * x[2] * y[i, 2] * (1 + x[2] * y[i, 2])^(-1))^2 for i = 1:14)
+           sum((y[i, 1] - x[1] * (1 - (1 + x[2] * y[i, 2])^(-1)))^2 for i = 1:14)
   end
   x0 = T[500, 0.0001] # starting value 2 is: T[250, 0.0005]
   return ADNLPModels.ADNLPModel(f, x0, name = "misra1d"; kwargs...)
@@ -51,7 +51,7 @@ function misra1d(::Val{:nls}; n::Int = default_nvar, type::Type{T} = Float64, kw
   function F!(r, x)
     m = 14
     for i = 1:m
-      r[i] = y[i, 1] - x[1] * x[2] * y[i, 2] * (1 + x[2] * y[i, 2])^(-1)
+      r[i] = y[i, 1] - x[1] * (1 - (1 + x[2] * y[i, 2])^(-1))
     end
     return r
   end

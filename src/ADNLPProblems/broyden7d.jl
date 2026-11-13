@@ -11,11 +11,11 @@ function broyden7d(::Val{:nlp}; n::Int = default_nvar, type::Type{T} = Float64, 
     x0 = zero(T)
     xn1 = zero(T)
     s = zero(T)
-    s += abs((3 - 2 * x[1]) * x[1] - x0 - x[2] + 1)^p
+    s += abs((9 // 8 - 2 * (x[1] - 3 // 4)^2) - x0 - x[2] + 1)^p
     for i = 2:(n - 1)
-      s += abs((3 - 2 * x[i]) * x[i] - x[i - 1] - x[i + 1] + 1)^p
+      s += abs((9 // 8 - 2 * (x[i] - 3 // 4)^2) - x[i - 1] - x[i + 1] + 1)^p
     end
-    s += abs((3 - 2 * x[n]) * x[n] - x[n - 1] - xn1 + 1)^p
+    s += abs((9 // 8 - 2 * (x[n] - 3 // 4)^2) - x[n - 1] - xn1 + 1)^p
     nh = div(n, 2)
     for i = 1:nh
       s += abs(x[i] + x[i + nh])^p
@@ -32,11 +32,11 @@ function broyden7d(::Val{:nls}; n::Int = default_nvar, type::Type{T} = Float64, 
     p = 7 // 6
     nh = div(n, 2)
     @inbounds begin
-      r[1] = abs((3 - 2 * x[1]) * x[1] - zero(T) - x[2] + one(T))^p
+      r[1] = abs((9 // 8 - 2 * (x[1] - 3 // 4)^2) - zero(T) - x[2] + one(T))^p
       for i = 2:(n - 1)
-        r[i] = abs((3 - 2 * x[i]) * x[i] - x[i - 1] - x[i + 1] + one(T))^p
+        r[i] = abs((9 // 8 - 2 * (x[i] - 3 // 4)^2) - x[i - 1] - x[i + 1] + one(T))^p
       end
-      r[n] = abs((3 - 2 * x[n]) * x[n] - x[n - 1] - zero(T) + one(T))^p
+      r[n] = abs((9 // 8 - 2 * (x[n] - 3 // 4)^2) - x[n - 1] - zero(T) + one(T))^p
       for i = 1:nh
         r[n + i] = abs(x[i] + x[i + nh])^p
       end

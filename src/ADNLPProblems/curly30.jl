@@ -5,12 +5,8 @@ function curly30(; n::Int = default_nvar, type::Type{T} = Float64, kwargs...) wh
   n = max(2, n)
   b = 30
   function f(x; n = n, b = b)
-    return sum(
-      (sum(x[j] for j = i:min(i + b, n))) * (
-        (sum(x[j] for j = i:min(i + b, n))) * ((sum(x[j] for j = i:min(i + b, n)))^2 - 20) -
-        1 // 10
-      ) for i = 1:n
-    )
+    q(s) = (s^2 - 10)^2 - 100 - s / 10
+    return sum(q(sum(x[j] for j = i:min(i + b, n))) for i = 1:n)
   end
   x0 = T[1.0e-4 * i / (n + 1) for i = 1:n]
   return ADNLPModels.ADNLPModel(f, x0, name = "curly30"; kwargs...)

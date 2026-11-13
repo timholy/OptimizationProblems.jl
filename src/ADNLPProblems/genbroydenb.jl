@@ -15,11 +15,11 @@ function genbroydenb(
   function f(x; n = length(x))
     s = zero(T)
     for i = 1:n
-      diag = (2 + 5 * x[i]^2) * x[i] + 1
+      diag = 2 * x[i] + 5 * x[i]^3 + 1
       neigh = zero(T)
       @inbounds for j = max(1, i - 5):min(n, i + 1)
         if j != i
-          neigh += x[j] * (1 + x[j])
+          neigh += (x[j] + 1 // 2)^2 - 1 // 4
         end
       end
       s += abs(diag + neigh)^p
@@ -40,11 +40,11 @@ function genbroydenb(
   function F!(r, x)
     m = length(x)
     @inbounds for i = 1:m
-      diag = (2 + 5 * x[i]^2) * x[i] + 1
+      diag = 2 * x[i] + 5 * x[i]^3 + 1
       neigh = zero(T)
       for j = max(1, i - 5):min(m, i + 1)
         if j != i
-          neigh += x[j] * (1 + x[j])
+          neigh += (x[j] + 1 // 2)^2 - 1 // 4
         end
       end
       z = diag + neigh

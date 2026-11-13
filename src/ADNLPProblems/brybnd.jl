@@ -11,8 +11,8 @@ function brybnd(::Val{:nlp}; n::Int = default_nvar, type::Type{T} = Float64, kwa
     mu = 1
     return 1 // 2 * sum(
       (
-        x[i] * (2 + 5 * x[i]^2) + 1 -
-        sum(x[j] * (1 + x[j]) for j = max(1, i - ml):min(n, i + mu) if j != i)
+        2 * x[i] + 5 * x[i]^3 + 1 -
+        sum((x[j] + 1 // 2)^2 - 1 // 4 for j = max(1, i - ml):min(n, i + mu) if j != i)
       )^2 for i = 1:n
     )
   end
@@ -26,8 +26,8 @@ function brybnd(::Val{:nls}; n::Int = default_nvar, type::Type{T} = Float64, kwa
     mu = 1
     for i = 1:n
       r[i] =
-        x[i] * (2 + 5 * x[i]^2) + 1 -
-        sum(x[j] * (1 + x[j]) for j = max(1, i - ml):min(n, i + mu) if j != i)
+        2 * x[i] + 5 * x[i]^3 + 1 -
+        sum((x[j] + 1 // 2)^2 - 1 // 4 for j = max(1, i - ml):min(n, i + mu) if j != i)
     end
     return r
   end

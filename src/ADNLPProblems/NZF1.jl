@@ -15,13 +15,13 @@ function NZF1(::Val{:nlp}; n::Int = default_nvar, type::Type{T} = Float64, kwarg
       (
         x[i + 1]^2 +
         x[i + 2]^2 +
-        (x[i + 3]^2) * (1 + x[i + 3])^2 +
+        ((x[i + 3] + 1 // 2)^2 - 1 // 4)^2 +
         x[i + 6] +
         x[i + 5] / (1 + x[i + 4]^2 + sin(x[i + 4] / 1000))
       )^2 +
       (x[i + 6] + x[i + 7] - x[i + 8]^2 + x[i + 10])^2 +
       (log(1 + x[i + 10]^2) + x[i + 11] - 5 * x[i + 12] + 20)^2 +
-      (x[i + 4] + x[i + 5] + x[i + 5] * x[i + 9] + 10 * x[i + 9] - 50)^2 for i = 1:l
+      (x[i + 4] + (x[i + 5] + 10) * (x[i + 9] + 1) - 60)^2 for i = 1:l
     ) + sum((x[i + 6] - x[i + 19])^2 for i = 1:(l - 1))
   end
   x0 = ones(T, n)
@@ -38,12 +38,12 @@ function NZF1(::Val{:nls}; n::Int = default_nvar, type::Type{T} = Float64, kwarg
       r[i + l] =
         x[i + 1]^2 +
         x[i + 2]^2 +
-        (x[i + 3]^2) * (1 + x[i + 3])^2 +
+        ((x[i + 3] + 1 // 2)^2 - 1 // 4)^2 +
         x[i + 6] +
         x[i + 5] / (1 + x[i + 4]^2 + sin(x[i + 4] / 1000))
       r[i + 2l] = x[i + 6] + x[i + 7] - x[i + 8]^2 + x[i + 10]
       r[i + 3l] = log(1 + x[i + 10]^2) + x[i + 11] - 5 * x[i + 12] + 20
-      r[i + 4l] = x[i + 4] + x[i + 5] + x[i + 5] * x[i + 9] + 10 * x[i + 9] - 50
+      r[i + 4l] = x[i + 4] + (x[i + 5] + 10) * (x[i + 9] + 1) - 60
     end
     for i = 1:(l - 1)
       r[i + 5l] = x[i + 6] - x[i + 19]

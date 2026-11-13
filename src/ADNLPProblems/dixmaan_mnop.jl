@@ -15,7 +15,7 @@ function dixmaanm(;
   function f(x; n = length(x), α = α, β = β, γ = γ, δ = δ)
     return 1 +
            sum((i // n)^2 * α * x[i]^2 for i = 1:n) +
-           sum((i // n) * β * x[i]^2 * (x[i + 1] + x[i + 1]^2)^2 for i = 1:(n - 1)) +
+           sum((i // n) * β * x[i]^2 * ((x[i + 1] + 1 // 2)^2 - 1 // 4)^2 for i = 1:(n - 1)) +
            sum((i // n) * γ * x[i]^2 * x[i + m]^4 for i = 1:(2 * m)) +
            sum((i // n)^2 * δ * x[i] * x[i + 2 * m] for i = 1:m)
   end

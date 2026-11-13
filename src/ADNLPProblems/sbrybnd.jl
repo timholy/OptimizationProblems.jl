@@ -14,8 +14,8 @@ function sbrybnd(::Val{:nlp}; n::Int = default_nvar, type::Type{T} = Float64, kw
   function f(x; n = length(x))
     return 1 // 2 * sum(
       (
-        (2 + 5 * eltype(x)(p[i])^2 * x[i]^2) * eltype(x)(p[i]) * x[i] + 1 -
-        sum(eltype(x)(p[j]) * x[j] * (1 + eltype(x)(p[j]) * x[j]) for j in J[i])
+        2 * eltype(x)(p[i]) * x[i] + 5 * (eltype(x)(p[i]) * x[i])^3 + 1 -
+        sum((eltype(x)(p[j]) * x[j] + 1 // 2)^2 - 1 // 4 for j in J[i])
       )^2 for i = 1:n
     )
   end
@@ -32,8 +32,8 @@ function sbrybnd(::Val{:nls}; n::Int = default_nvar, type::Type{T} = Float64, kw
   function F!(r, x; n = length(x))
     for i = 1:n
       r[i] =
-        (2 + 5 * p[i]^2 * x[i]^2) * p[i] * x[i] + 1 -
-        sum(p[j] * x[j] * (1 + p[j] * x[j]) for j in J[i])
+        2 * p[i] * x[i] + 5 * (p[i] * x[i])^3 + 1 -
+        sum((p[j] * x[j] + 1 // 2)^2 - 1 // 4 for j in J[i])
     end
     return r
   end
