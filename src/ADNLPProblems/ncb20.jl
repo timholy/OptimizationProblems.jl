@@ -3,10 +3,11 @@ export ncb20
 function ncb20(; n::Int = default_nvar, type::Type{T} = Float64, kwargs...) where {T}
   n < 31 && @warn("ncb20: number of variables must be ≥ 31")
   n = max(31, n)
+  # x / (1 + x^2) == sin(2 * atan(x)) / 2, written so that each x[k] occurs once
   function f(x; n = length(x))
     return 2 +
            sum(
-             10 // i * (sum(x[i + j - 1] / (1 + x[i + j - 1]^2) for j = 1:20))^2 -
+             10 // i * (sum(sin(2 * atan(x[i + j - 1])) / 2 for j = 1:20))^2 -
              2 // 10 * sum(x[i + j - 1] for j = 1:20) for i = 1:(n - 30)
            ) +
            sum(x[i]^4 + 2 for i = 1:(n - 10)) +

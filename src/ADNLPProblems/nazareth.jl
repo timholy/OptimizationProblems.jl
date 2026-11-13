@@ -25,17 +25,20 @@ function nazareth(::Val{:nlp}; n::Int = default_nvar, type::Type{T} = Float64, k
     a_row[i] = [5 * (1 + mod(i, 5) + mod(j, 5)) for j in neigh]
     b_row[i] = [(i + j) / 10 for j in neigh]
   end
+  # a sin(x) + b cos(x) = hypot(a, b) sin(x + atan(b, a))
+  amp_row = [hypot.(a_row[i], b_row[i]) for i = 1:n]
+  phase_row = [atan.(b_row[i], a_row[i]) for i = 1:n]
 
   function f(x; n = length(x))
     s = zero(T)
     for i = 1:n
       sumtrig = zero(T)
       neigh = neighbors[i]
-      ai = a_row[i]
-      bi = b_row[i]
+      amp = amp_row[i]
+      phase = phase_row[i]
       @inbounds for k = 1:length(neigh)
         j = neigh[k]
-        sumtrig += ai[k] * sin(x[j]) + bi[k] * cos(x[j])
+        sumtrig += amp[k] * sin(x[j] + phase[k])
       end
       s += (n + i - sumtrig)^2
     end
@@ -65,17 +68,20 @@ function nazareth(::Val{:nls}; n::Int = default_nvar, type::Type{T} = Float64, k
     a_row[i] = [5 * (1 + mod(i, 5) + mod(j, 5)) for j in neigh]
     b_row[i] = [(i + j) / 10 for j in neigh]
   end
+  # a sin(x) + b cos(x) = hypot(a, b) sin(x + atan(b, a))
+  amp_row = [hypot.(a_row[i], b_row[i]) for i = 1:n]
+  phase_row = [atan.(b_row[i], a_row[i]) for i = 1:n]
 
   x0 = fill(one(T) / n, n)
   function F!(r, x)
     @inbounds for i = 1:n
       sumtrig = zero(T)
       neigh = neighbors[i]
-      ai = a_row[i]
-      bi = b_row[i]
+      amp = amp_row[i]
+      phase = phase_row[i]
       for k = 1:length(neigh)
         j = neigh[k]
-        sumtrig += ai[k] * sin(x[j]) + bi[k] * cos(x[j])
+        sumtrig += amp[k] * sin(x[j] + phase[k])
       end
       r[i] = (n + i - sumtrig) / sqrt(T(n))
     end
